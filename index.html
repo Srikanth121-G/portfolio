@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>G. Srikanth — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========= THEMES ========= */
+    :root {
+  --bg:#f8f9fa;
+  --card:#ffffff;
+  --text:#111;
+  --muted:#555;
+  --accent:#007bff;
+  --glass:rgba(0,0,0,0.05);
+}
+
+body.theme-dark {
+  --bg:#0f1724;
+  --card:#0b1220;
+  --text:#e6eef8;
+  --muted:#94a3b8;
+  --accent:#00aaff;
+  --glass:rgba(255,255,255,0.04);
+}    /* ========= GLOBAL ========= */
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--text);transition:0.3s;}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:1100px;margin:2rem auto;padding:1rem}
+
+    /* ========= HEADER ========= */
+    header{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{display:flex;align-items:center;gap:0.9rem}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#6ee7b7);display:grid;place-items:center;font-weight:800;color:#012;box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+    nav{display:flex;gap:1rem;align-items:center}
+    nav a{padding:0.5rem 0.75rem;border-radius:8px;font-weight:600;color:var(--muted)}
+    nav a:hover{background:var(--glass);color:var(--text)}
+
+    /* ========= SRIKANTH ========= */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:2rem;align-items:center;margin-top:2rem}
+    .hero-left h1{font-size:2.6rem;margin-bottom:0.6rem;line-height:1.2}
+    .hero-left p{color:var(--muted);margin-bottom:1.2rem;font-size:1.05rem}
+    .ctas{display:flex;gap:0.8rem}
+    .btn{background:var(--accent);color:#032;padding:0.6rem 1rem;border-radius:10px;font-weight:700;border:none;cursor:pointer;transition:0.2s}
+    .btn:hover{opacity:0.9;transform:translateY(-2px)}
+    .btn.inverse{background:transparent;border:1px solid var(--glass);color:var(--muted)}
+
+    /* ========= CARDS ========= */
+    .card{background:var(--card);border-radius:14px;padding:1.2rem;box-shadow:0 6px 20px rgba(0,0,0,0.35);transition:0.3s}
+    .profile{display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
+    .profile img{width:180px;height:180px;border-radius:50%;border:6px solid var(--accent);object-fit:cover}
+    .small{font-size:0.9rem;color:var(--muted)}
+
+    /* ========= PROJECTS ========= */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+    .project{padding:1rem;border-radius:12px;background:var(--card);cursor:pointer;transition:0.25s}
+    .project:hover{transform:translateY(-4px);box-shadow:0 6px 20px rgba(0,170,255,0.3)}
+    .project h4{margin-bottom:0.6rem}
+    .project p{margin:0;color:var(--muted);font-size:0.95rem}
+
+    /* ========= UTILITIES ========= */
+    section{margin-top:1.6rem}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .skill-badges{display:flex;flex-wrap:wrap;gap:0.5rem}
+    .badge{padding:0.45rem 0.6rem;background:var(--glass);border-radius:999px;font-weight:600}
+
+    .timeline{border-left:3px solid var(--glass);padding-left:1rem}
+    .timeline-item{margin-bottom:1rem}
+
+    footer{margin-top:2rem;text-align:center;color:var(--muted);padding:1rem}
+
+    /* ========= RESPONSIVE ========= */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .profile img{width:120px;height:120px}
+    }
+
+    /* ========= THEME SWITCH ========= */
+    .theme-switch{padding:0.35rem 0.7rem;border-radius:999px;background:var(--glass);cursor:pointer;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">GS</div>
+        <div>
+          <div style="font-weight:800">G. Srikanth</div>
+          <div class="small"><strong>Java Full Stack Developer — Bangalore, India</strong></div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <div class="theme-switch" id="themeSwitch">🌙</div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-left">
+          <h1>Hi — I'm <span style="color:var(--accent)">G. Srikanth</span></h1>
+          <p>MCA graduate & Java Full Stack Developer passionate about building efficient, scalable, and user-friendly web applications using Java, Spring Boot, REST APIs, and modern frontend tools.</p>
+          <div class="ctas">
+            <a class="btn" href="https://drive.google.com/file/d/18viIPTdiRk8iNCG9ZN7K-WDY6OcLpxO8/view?usp=sharing" target="_blank">📄 Download Resume</a>
+            <a class="btn inverse" href="#contact">🤝 Hire Me</a>
+          </div>
+
+          <section id="about" class="card" style="margin-top:1.2rem">
+            <h3>Career Objective</h3>
+            <p class="muted">Motivated MCA graduate aiming to leverage expertise in Java Full Stack Development to deliver impactful software solutions. Skilled in backend (Spring Boot, REST APIs, MySQL) and frontend (HTML, CSS, JavaScript) with hands-on project and internship experience. Looking for a challenging role in an Agile team to grow and contribute effectively.</p>
+          </section>
+
+         <div class="grid-2" style="margin-top:1rem">
+  <div class="card">
+    <h4>Education</h4>
+    <div class="timeline">
+      <div class="timeline-item">
+        <strong>
+          <a href="https://drive.google.com/file/d/1So-fFrSvYlVXMtXHBPjmwoSVpLet1OKa/view?usp=sharing">
+            MCA, Annamacharya Institute of Technology & Science
+          </a>
+        </strong>
+        <div class="muted">2022–2024 — CGPA: 7.24</div>
+      </div>
+
+      <div class="timeline-item">
+        <strong>
+          <a href="https://drive.google.com/file/d/1Sgk8V12n9hZshpl0hjQl8MRpjGiNZTv1/view?usp=sharing">
+            B.Sc. Computer Science, Krishna Chaitanya Degree College
+          </a>
+        </strong>
+        <div class="muted">2019–2022 — CGPA: 8.22%</div>
+      </div>
+
+      <div class="timeline-item">
+        <strong>
+          <a href="https://drive.google.com/file/d/1SocNjWl8_rZ52rRZO6c64hYMd1KpWlLb/view?usp=sharing">
+            Higher Secondary Education (11th and 12th grade)
+          </a>
+        </strong>
+        <div class="muted">2017–2019 — CGPA: 7.44%</div>
+      </div>
+
+      <div class="timeline-item">
+        <strong>
+          <a href="https://drive.google.com/file/d/1SphKedcSEWEwuvT7Xei__bILpOBmTPnR/view?usp=sharing">
+            Secondary School Certificate
+          </a>
+        </strong>
+        <div class="muted">2017 — CGPA 7.0%</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+
+              <h4>Experience & Internship</h4>
+              <div class="timeline">
+                <div class="timeline-item"><strong>Data Analyst Intern — Prowork<a href="https://drive.google.com/file/d/1754jvA8OOUXBghujz1e7EsXaJkVPaD47/view?usp=sharing">📑 PPT</a></strong><div class="muted">Mar 2024 – Apr 2024</div><div class="muted">Analyzed datasets, built interactive Power BI dashboards, and contributed to Agile sprints with remote team collaboration.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card profile glowing-card">
+  <img src="images/G srikanth.jpg" alt="Profile Photo" class="profile-img">
+
+  <div class="profile-name"><B>G. Srikanth</B></div>
+  <div class="small">📍 Bangalore, Karnataka</div>
+  <div class="small">📞 +91-6305949780</div>
+  <div class="small">✉️ srikanthgondi2@gmail.com</div>
+
+  <div class="profile-links">
+    <a class="pill" href="https://linkedin.com/in/g-srikanth-8732a1289" target="_blank">LinkedIn</a>
+    <a class="pill" href="https://github.com/Srikanth121-G" target="_blank">GitHub</a>
+  </div>
+</aside>
+
+<style>
+/* Glowing Card Effect - ORANGE */
+.glowing-card {
+  background:#FDF5E6 ;
+  border-radius: 15px;
+  padding: 1.2rem;
+  text-align: center;
+  color:black;
+  box-shadow: 0 0 15px rgba(255, 136, 0, 0.6), 0 0 30px rgba(255, 136, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glowing-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px rgba(255, 136, 0, 0.8), 0 0 40px rgba(255, 136, 0, 0.6);
+}
+
+/* Profile Image */
+.profile-img {
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  border: 3px solid #ff8800;
+  box-shadow: 0 0 15px rgba(255, 136, 0, 0.8);
+  margin-bottom: 1rem;
+}
+
+/* Name Styling */
+.profile-name {
+  font-weight: 800;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Links Styling */
+.profile-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.pill {
+  background:orange;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pill:hover {
+  background: #e67300;
+  box-shadow: 0 0 10px rgba(255, 136, 0, 0.8);
+}
+</style>
+</section>
+      <!-- PROJECTS -->
+<section id="projects">
+  <h3>Selected Projects</h3>
+  <div class="projects">
+
+    <!-- Project 1 -->
+    <div class="project card">
+      <h4>Chatbot for Mental Health Support</h4>
+      <p class="muted">
+        Developed an intelligent chatbot using <strong>Python, TensorFlow, Keras, and Flask</strong> 
+        to provide mental health support through sentiment analysis. Achieved <strong>85% accuracy</strong> 
+        and deployed for <strong>100+ active users</strong>.
+      </p>
+      <ul class="muted" style="margin-top:0.5rem;font-size:0.9rem">
+        <li>Integrated NLP for real-time emotion detection</li>
+        <li>Improved model response speed by 20%</li>
+        <li>Published as part of academic research</li>
+      </ul>
+      <div style="margin-top:0.6rem">
+        🔗 <a href="https://github.com/Srikanth121-G/chatbot-for-mental-health-support.git">GitHub Repo</a> | 
+        📄 <a href="https://doi.org/10.32628/SHISRRJ">Research Paper</a> |
+         📄<a href ="https://drive.google.com/file/d/19KESC4ANLCXPJCddWnv_2Ia6q1pSi6hh/view?usp=sharing">Journal paper</a><br>
+          📜<a href="https://drive.google.com/file/d/1oUnYqMb0UlxR3OMuNNUIKNB7iuopZ4Ga/view?usp=sharing">ceritificate of publication</a>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project card">
+      <h4>Portfolio Website</h4>
+      <p class="muted">
+        Designed and developed a <strong>responsive personal portfolio</strong> using 
+        <strong>HTML, CSS, and JavaScript</strong>. Showcases skills, certifications, and projects 
+        with a mobile-first UI and dark/light theme switch.
+      </p>
+      <ul class="muted" style="margin-top:0.5rem;font-size:0.9rem">
+        <li>Optimized for SEO and fast load performance</li>
+        <li>Interactive sections: projects, skills, certifications, contact form</li>
+        <li>Deployed on free hosting for easy access</li>
+      </ul>
+      <div style="margin-top:0.6rem"> 
+        💻 <a href="https://github.com/YourGitHub/portfolio" target="_blank">GitHub Repo</a>
+      </div>
+    </div>
+</section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="card">
+        <h3>Technical Skills</h3>
+        <div class="skill-badges" style="margin-top:0.6rem">
+          <span class="badge">Java</span>
+          <span class="badge">Spring Boot</span>
+          <span class="badge">REST APIs</span>
+          <span class="badge">MySQL</span>
+          <span class="badge">HTML</span>
+          <span class="badge">CSS</span>
+          <span class="badge">JavaScript</span>
+          <span class="badge">Git / GitHub</span>
+          <span class="badge">EXCEL / POWER BI</span>
+        </div>
+<!-- Soft Skills -->
+  <h3 style="margin-top:1rem">Soft Skills</h3>
+  <div class="skill-badges" style="margin-top:0.6rem">
+    <span class="badge">Problem Solving</span>
+    <span class="badge">Team Collaboration</span>
+    <span class="badge">Adaptability</span>
+    <span class="badge">Critical Thinking</span>
+    <span class="badge">Communication</span>
+    <span class="badge">Leadership</span>
+    <span class="badge">Time Management</span>
+    <span class="badge">Continuous Learning</span>
+  </div>
+</section>
+      </section>
+
+      <!-- CERTIFICATIONS --><section id="certs" class="grid-2">
+  <div class="card">
+    <h4>Certifications</h4>
+    <ul class="muted">
+      <li>
+        <a href="https://example.com/java-fullstack-cert" target="_blank">
+          Java Full Stack Developer — Tecxter (Aug 2024 – Mar 2025)
+        </a>
+      </li>
+      <li>
+        <a href="https://drive.google.com/file/d/1TEIoXQyAMgQ-b4WzVAbdQGug9ZH1eieZ/view?usp=sharing">
+          Core Java — Ricon Technologies
+        </a>
+      </li>
+      <li>
+        <a href="https://drive.google.com/file/d/14NdDFsDQ6jFJBMav05vcEhZvbm3Ru_pe/view?usp=sharing">
+          Google Cloud Data Analyst Internship — Prowork (2024)
+            <li>
+  <a href="https://drive.google.com/file/d/1SNooYnq207wrFP8j3Pzf915OhmIoKMTb/view?usp=drive_link">
+    NPTEL Certificate in Principle Management
+  </a>
+</li>
+<li>
+  <a href="https://drive.google.com/file/d/1SW8CS-qdRn2uhh1SgTrXEjpyppI-Pezo/view?usp=sharing">
+    Microsoft Azure IoT Developer
+  </a>
+</li>
+<ul>
+</ul>
+
+  </div>
+        <div class="card">
+          <h4>Achievements</h4>
+          <ul class="muted">
+            <li>Achieved Top 10% rank in the MCA program, reflecting consistent academic excellence and dedication.</li>
+            <li>warded an NCC Certificate, demonstrating proven leadership skills, teamwork, and discipline.</li>
+            <li>Recognized for academic distinction with the highest grades in Java and DBMS, highlighting strong technical expertise.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="card">
+        <h3>Contact</h3>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center">
+          <div style="flex:1;min-width:260px">
+            <p class="muted">Want to collaborate or discuss opportunities? Drop me a quick message.</p>
+            <form id="contactForm">
+              <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem">
+                <input required name="name" placeholder="Your name" style="flex:1;padding:0.6rem;border-radius:8px;border:1px solid var(--glass);background:transparent;color:inherit">
+                <input required name="email" placeholder="Email" style="flex:1;padding:0.6rem;border-radius:8px;border:1px solid var(--glass);background:transparent;color:inherit">
+              </div>
+              <textarea required name="message" placeholder="Message" rows="4" style="width:100%;padding:0.6rem;border-radius:8px;border:1px solid var(--glass);background:transparent;color:inherit"></textarea>
+              <div style="margin-top:0.6rem;display:flex;gap:0.6rem">
+                <button class="btn" type="submit">Send</button>
+                <button class="btn inverse" type="button" id="copyEmail">Copy Email</button>
+              </div>
+            </form>
+            <div id="formMsg" class="muted" style="margin-top:0.6rem"></div>
+          </div>
+
+          <div style="min-width:220px">
+            <div class="card" style="text-align:left">
+              <h4>Contact details</h4>
+              <div class="muted">Email: <a href="mailto:srikanthgondi2@gmail.com">srikanthgondi2@gmail.com</a></div>
+              <div class="muted">Phone: +91-6305949780</div>
+              <div style="margin-top:0.6rem"><a class="pill" href="mailto:srikanthgondi2@gmail.com">Email Me</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Built with ❤️ • <span class="muted">Based on my professional resume</span><br>
+      <strong>Thank You for Visiting!</strong>
+    </footer>
+  </div>
+
+  <script>
+    // Contact form demo
+    document.getElementById('contactForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const name = e.target.name.value.trim();
+      document.getElementById('formMsg').textContent = `Thanks ${name}! This form is a demo. Please connect via LinkedIn or Email.`;
+      e.target.reset();
+    });
+
+    // Copy email
+    document.getElementById('copyEmail').addEventListener('click', ()=>{
+      navigator.clipboard.writeText('srikanthgondi2@gmail.com').then(()=>{
+        document.getElementById('formMsg').textContent='Email copied to clipboard ✅';
+      });
+    });
+
+    // Theme switcher
+    const themes = ['theme-dark','theme-light','theme-blue','theme-green'];
+    let index = 0;
+    const btn = document.getElementById('themeSwitch');
+    btn.addEventListener('click',()=>{
+      document.body.className = themes[index];
+      index = (index+1) % themes.length;
+    });
+  </script>
+</body>
+</html>
